@@ -20,7 +20,7 @@ def floor_enabled():
 
 @app.get("/health")
 def health():
-    return {"status": "error", "version": VERSION}
+    return {"status": "ok", "version": VERSION}
 
 
 @app.get("/seats")
