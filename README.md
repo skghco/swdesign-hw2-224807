@@ -42,7 +42,13 @@ curl localhost:8080/health   # {"status":"ok","version":"0.1.0"}
 기능 깃발(좌석 층 정보, v0.2.0)은 환경 변수로 켠다. 이미지는 다시 빌드하지 않는다.
 
 ```bash
+# 켜기: 기존 green을 지우고 같은 이미지로 다시 실행
+docker rm -f green
 docker run -d --name green -p 8082:8000 -e FEATURE_FLOOR=true ghcr.io/skghco/swdesign-hw2-224807:v0.2.0
+
+# 끄기
+docker rm -f green
+docker run -d --name green -p 8082:8000 -e FEATURE_FLOOR=false ghcr.io/skghco/swdesign-hw2-224807:v0.2.0
 ```
 
 ## 3. 전환
